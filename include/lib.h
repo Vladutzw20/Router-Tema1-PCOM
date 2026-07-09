@@ -1,5 +1,5 @@
-#ifndef _SKEL_H_
-#define _SKEL_H_
+#ifndef _LIB_H_
+#define _LIB_H_
 
 #include <unistd.h>
 #include <stdint.h>
@@ -107,4 +107,4 @@ void init(char *argv[], int argc);
 		} \
 	} while (0)
 
-#endif /* _SKEL_H_ */
+#endif /* _LIB_H_ */

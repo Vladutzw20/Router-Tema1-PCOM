@@ -1,3 +1,5 @@
+#ifndef PROTOCOLS_H
+#define PROTOCOLS_H
 #include <unistd.h>
 #include <stdint.h>
 
@@ -56,3 +58,4 @@ struct icmp_hdr
     } frag_t;                        /* Nu este relevant pentru tema */
   } un_t;
 };
+#endif

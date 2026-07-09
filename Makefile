@@ -1,18 +1,16 @@
 PROJECT=router
-SOURCES=router.c lib/queue.c lib/list.c lib/lib.c
+SOURCES=src/main.c src/trie.c src/arp.c src/icmp.c src/forwarding.c lib/queue.c lib/list.c lib/lib.c
 LIBRARY=nope
-INCPATHS=include
+INCPATHS=include .
 LIBPATHS=.
 LDFLAGS=
 CFLAGS=-c -Wall -Werror -Wno-error=unused-variable
 CC=gcc
 
-# Automatic generation of some important lists
 OBJECTS=$(SOURCES:.c=.o)
 INCFLAGS=$(foreach TMP,$(INCPATHS),-I$(TMP))
 LIBFLAGS=$(foreach TMP,$(LIBPATHS),-L$(TMP))
 
-# Set up the output file names for the different output types
 BINARY=$(PROJECT)
 
 all: $(SOURCES) $(BINARY)
@@ -24,7 +22,7 @@ $(BINARY): $(OBJECTS)
 	$(CC) $(INCFLAGS) $(CFLAGS) -fPIC $< -o $@
 
 clean:
-	rm -rf $(OBJECTS) router hosts_output router_*
+	rm -rf $(OBJECTS) router hosts_output router_* src/*.o lib/*.o
 
 run_router0: all
 	./router rtable0.txt rr-0-1 r-0 r-1
